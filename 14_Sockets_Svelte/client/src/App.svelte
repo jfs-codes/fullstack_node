@@ -1,6 +1,10 @@
 <script>
-    import Colors from "./components/Colors/Colors.svelte";
+  import Colors from "./components/Colors/Colors.svelte";
+  import Register from "./components/Reigster/Register.svelte";
 </script>
 
-
-<Colors />
+{#if true}
+  <Register />
+{:else}
+  <Colors />
+{/if}
