@@ -10,7 +10,8 @@ app.use(
   cors({
     origin: "http://localhost:5173",
     credentials: true,
-  }));
+  }),
+);
 
 import session from "express-session";
 
@@ -35,13 +36,26 @@ import { Server } from "socket.io";
 const io = new Server(server, {
   cors: {
     origin: "http://localhost:5173",
+    credentials: true,
   },
 });
+
+io.engine.use(sessionMiddleware);
 
 io.on("connection", (socket) => {
   console.log("A socket connected", socket.id);
 
   socket.on("client-sent-color", (data) => {
+
+    const session = socket.request.session;
+
+    session.colorChangeCounter = (session.colorChangeCounter || 0) + 1;
+    session.save();
+
+    data.colorChangeCounter = session.colorChangeCounter;
+
+    data.nickname = session.nickname;
+
     io.emit("server-sent-color", data);
 
     // socket.broadcast.emit("server-sent-color", data);

@@ -8,11 +8,15 @@
   let socket;
 
   onMount(() => {
-    socket = io($BASE_URL);
+    socket = io($BASE_URL, {
+      withCredentials: true,
+    });
 
     socket.on("server-sent-color", (data) => {
-        document.body.style.backgroundColor = data.data;
-    })
+      document.body.style.backgroundColor = data.data;
+
+      console.log(data);
+    });
   });
 
   let colorInputValue = "#FF0000";
